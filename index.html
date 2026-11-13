@@ -7,74 +7,64 @@
 <meta name="description" content="Sohei Yamada, PhD candidate in Urban Systems at New York University. Urban heat at three scales: satellite remote sensing of the city, CFD of the street, and a physiological model of the person.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/styles.css?v=8">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css?v=12">
 </head>
 <body>
-<header class="nav">
+<header class="nav on-dark">
   <div class="nav-in">
     <a class="nav-name" href="#top">Sohei Yamada</a>
     <nav>
-      <a href="#city" data-for="city">City</a>
-      <a href="#street" data-for="street">Street</a>
-      <a href="#person" data-for="person">Individual</a>
-      <a href="#background" data-for="background">Background</a>
+      <a href="#research" data-for="research">Research</a>
+      <a href="#career" data-for="career">Career</a>
       <a href="resume.pdf" target="_blank" rel="noopener">CV</a>
     </nav>
   </div>
 </header>
 
+<main>
 <section class="screen hero" id="top">
-  <div class="hero-head reveal">
+  <video id="tour" class="bgvideo" src="video/poblenou_bg.mp4" poster="video/poblenou_bg.jpg" muted loop playsinline preload="auto" aria-hidden="true"></video>
+  <div class="shade" aria-hidden="true"></div>
+  <div class="hero-text">
     <h1>Sohei Yamada</h1>
     <p class="hero-lede">Urban heat at three scales: the city, the street and the person.</p>
-    <p class="hero-meta">PhD candidate in Urban Systems, New York University. Expected August&nbsp;2027.</p>
+    <p class="hero-meta">PhD candidate in Urban Systems, New York University</p>
     <p class="links"><a href="mailto:sy4232@nyu.edu">sy4232@nyu.edu</a><a href="resume.pdf" target="_blank" rel="noopener">CV</a><a href="https://scholar.google.com/citations?user=qcDzwt0AAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a></p>
   </div>
-  <figure class="hero-media reveal">
-    <video id="tour" src="video/poblenou_tour.mp4" poster="video/poblenou_poster.jpg" muted loop playsinline preload="metadata" aria-label="One-minute tour: feels-like temperature through a summer day in Barcelona, with and without street trees"></video>
-    <figcaption>Poblenou, Barcelona: CFD of a summer day, with and without street trees. With UPC and Hochschule Mainz, published 2026. <a href="https://sy4232.github.io/261011-poblenou-heat-walk/" target="_blank" rel="noopener">Explore in 3D</a></figcaption>
-  </figure>
-</section>
-
-<section class="screen study dark" id="city">
-  <div class="study-text reveal">
-    <p class="kicker">City &middot; Satellite remote sensing</p>
-    <h2>Is ECOSTRESS as sharp as its 70&nbsp;m pixels?</h2>
-    <p class="answer">No. By day, ECOSTRESS blurs to about 155&nbsp;m and keeps about 30% of the contrast between city blocks. Scored against it, heat maps that add no detail rise from 8th&ndash;9th to 2nd&ndash;3rd of ten downscaling methods. Scored through its measured blur, agreement with airborne thermal imagery at 12 sites rises from 0.22&nbsp;to&nbsp;0.73.</p>
-    <p class="src">Yamada and Ghandehari, in preparation for <i>IEEE Transactions on Geoscience and Remote Sensing</i>.</p>
-  </div>
-  <figure class="study-fig reveal">
-    <img src="img/city_landsat.jpg" width="1032" height="505" alt="Landsat surface temperature over New York City: built-up land hot in yellow and orange, water and parks dark">
-    <figcaption>Landsat surface temperature, New York, 13 June 2020, 11:33.</figcaption>
-  </figure>
-</section>
-
-<section class="screen study flip" id="street">
-  <div class="study-text reveal">
-    <p class="kicker">Street &middot; Multiphysics CFD</p>
-    <h2>How do trees cool a street?</h2>
-    <p class="answer">By shade, under the crown, by day. In the simulation, the feels-like temperature (PET) under the crown falls by up to 7.1&nbsp;&deg;C, while the air cools by 0.6&nbsp;&deg;C. Transpiration supplies half of the air cooling but changes PET by less than 0.1&nbsp;&deg;C.</p>
-    <p class="src">Yamada, Fitzky and Ghandehari, under review at <i>Urban Climate</i>.</p>
-  </div>
-  <figure class="study-fig reveal">
-    <img src="img/street_pet.jpg" width="1032" height="580" alt="Simulated feels-like temperature around a tree patch at MetroTech Commons, Brooklyn, at 13:30: hot red sunlit streets, cooler blue-green ground in the shade">
-    <figcaption>MetroTech Commons, Brooklyn, 7 September 2026, 13:30: simulated feels-like temperature. Red is sunlit and hot; blue-green is shaded.</figcaption>
-  </figure>
-</section>
-
-<section class="screen light solo" id="person">
-  <div class="solo-text reveal">
-    <p class="kicker">Individual &middot; Physiological model</p>
-    <h2>Does a trip to a cooling center cool the body?</h2>
-    <p class="answer">On a sunlit route, barely. Counting the walk there and back, a daily midday visit removes 4.9% of heat strain, and one resident in five ends up worse off. A visit pays off only in homes above 31&ndash;36&nbsp;&deg;C, depending on the sun along the route. Buses, evening hours and night cooling remove 3 to 11 times more strain. The core-temperature model is fitted to adults aged 66&ndash;78.</p>
-    <p class="src">Yamada and Ghandehari, in preparation for <i>International Journal of Biometeorology</i>.</p>
+  <div class="hud" aria-label="Poblenou, Barcelona: simulated summer day">
+    <p class="hud-time" id="hudTime">06:00</p>
+    <p class="hud-var" id="hudVar">Feels-like temperature (&deg;C)</p>
+    <div class="hud-bar" id="hudBar"></div>
+    <div class="hud-ticks" id="hudTicks"><span>18</span><span>26</span><span>34</span><span>42</span><span>50</span></div>
+    <p class="hud-src">Poblenou, Barcelona, CFD with UPC and Hochschule Mainz. <a href="https://sy4232.github.io/261011-poblenou-heat-walk/" target="_blank" rel="noopener">Open in 3D</a></p>
   </div>
 </section>
 
-<section class="screen dark" id="background">
-  <div class="bg reveal">
-    <h2>Background</h2>
+<section class="screen research" id="research">
+  <h2>Research</h2>
+  <div class="cols">
+    <article>
+      <img src="img/city_landsat.jpg" width="1032" height="505" alt="Landsat surface temperature over New York City: built-up land hot in yellow and orange, water and parks dark">
+      <h3>Satellite images of the city</h3>
+      <p>Is ECOSTRESS as sharp as its 70&nbsp;m pixels? No. By day it blurs to about 155&nbsp;m and keeps about 30% of the contrast between city blocks. Scored against it, heat maps that add no detail rise from 8th&ndash;9th to 2nd&ndash;3rd of ten downscaling methods; scored through its measured blur, agreement with airborne thermal imagery at 12 sites rises from 0.22&nbsp;to&nbsp;0.73.</p>
+    </article>
+    <article>
+      <img src="img/street_pet.jpg" width="1032" height="580" alt="Simulated feels-like temperature around a tree patch at MetroTech Commons, Brooklyn: hot red sunlit streets, cooler blue-green ground in the shade">
+      <h3>Trees on the street</h3>
+      <p>How do trees cool a street? By shade, under the crown, by day. In a multiphysics CFD model of a tree patch in Downtown Brooklyn, the feels-like temperature (PET) under the crown falls by up to 7.1&nbsp;&deg;C, while the air cools by 0.6&nbsp;&deg;C. Transpiration supplies half of the air cooling but changes PET by less than 0.1&nbsp;&deg;C.</p>
+    </article>
+    <article>
+      <img class="on-white" src="img/person_walk.jpg" width="1032" height="580" alt="A man walking, with his core temperature marked on his torso">
+      <h3>The walk to a cooling center</h3>
+      <p>Counting the walk there and back, does a visit cool the body? On a sunlit route, barely. In a core-temperature model fitted to adults aged 66&ndash;78, a daily midday visit removes 4.9% of heat strain, and one resident in five ends up worse off. Buses, evening hours and night cooling remove 3 to 11 times more.</p>
+    </article>
+  </div>
+</section>
+
+<section class="screen background" id="career">
+  <div class="bg">
+    <h2>Career</h2>
     <div class="cv">
       <p><b>New York University</b>, since 2024. PhD in Urban Systems at the NYU City Lab with Masoud Ghandehari; course assistant in Fluid Mechanics, Monitoring Cities, and Climate Risk Analysis.</p>
       <p><b>UC San Diego</b>, 2021&ndash;2023. Master of Public Policy, on a Japanese government fellowship.</p>
@@ -85,7 +75,8 @@
   </div>
   <p class="copy">&copy; 2026 Sohei Yamada</p>
 </section>
+</main>
 
-<script src="js/script.js?v=8"></script>
+<script src="js/script.js?v=12"></script>
 </body>
 </html>
