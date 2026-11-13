@@ -99,7 +99,8 @@
     }
     requestAnimationFrame(tick);
   }
-  if (video) {
-    fetch('video/timeline.json').then(function (r) { return r.json(); }).then(function (d) { tl = d; drawLayer(d.layers[d.frames[0][1]]); requestAnimationFrame(tick); }).catch(function () {});
+  // loaded as a script (video/timeline.js), so it also works when the page is opened as a local file
+  if (video && window.TOUR_TIMELINE) {
+    tl = window.TOUR_TIMELINE; drawLayer(tl.layers[tl.frames[0][1]]); requestAnimationFrame(tick);
   }
 })();
