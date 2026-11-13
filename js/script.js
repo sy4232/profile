@@ -6,7 +6,7 @@
   var nav = document.querySelector('.nav');
   var video = document.getElementById('tour');
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var paged = function () { return window.matchMedia('(min-width: 861px) and (min-height: 621px)').matches; };
+  var paged = function () { return window.matchMedia('(min-width: 901px) and (min-height: 621px)').matches; };
   var userPaused = false;
 
   function current() {
@@ -52,6 +52,22 @@
     });
   }, { threshold: [0, 0.5, 0.9] });
   screens.forEach(function (s) { io.observe(s); });
+
+  // size the video to the space left under the heading on the first page
+  function fitVideo() {
+    if (!video) return;
+    var hero = document.getElementById('top'), cap = video.parentNode.querySelector('figcaption');
+    if (!paged()) { video.style.width = ''; return; }
+    var pad = parseFloat(getComputedStyle(hero).paddingBottom);
+    var top = 0, el = video;  // offsetTop ignores the reveal transform
+    while (el && el !== hero) { top += el.offsetTop; el = el.offsetParent; }
+    var room = hero.clientHeight - pad - top - cap.offsetHeight - 12;
+    var maxW = video.parentNode.clientWidth;
+    video.style.width = Math.max(240, Math.min(maxW, room * 16 / 9)) + 'px';
+  }
+  window.addEventListener('resize', fitVideo);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitVideo);
+  fitVideo();
 
   if (video) {
     video.style.cursor = 'pointer';

@@ -4,20 +4,21 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Sohei Yamada</title>
-<meta name="description" content="Sohei Yamada models how hot a street feels and what cools it. PhD candidate in Urban Systems at New York University, finishing August 2027.">
+<meta name="description" content="Sohei Yamada, PhD candidate in Urban Systems at New York University. Urban heat at three scales: satellite remote sensing of the city, CFD of the street, and a physiological model of the person.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/styles.css?v=8">
 </head>
 <body>
 <header class="nav">
   <div class="nav-in">
     <a class="nav-name" href="#top">Sohei Yamada</a>
     <nav>
-      <a href="#barcelona" data-for="barcelona">Barcelona</a>
-      <a href="#findings" data-for="findings">Findings</a>
-      <a href="#government" data-for="government">Background</a>
+      <a href="#city" data-for="city">City</a>
+      <a href="#street" data-for="street">Street</a>
+      <a href="#person" data-for="person">Individual</a>
+      <a href="#background" data-for="background">Background</a>
       <a href="resume.pdf" target="_blank" rel="noopener">CV</a>
     </nav>
   </div>
@@ -26,76 +27,65 @@
 <section class="screen hero" id="top">
   <div class="hero-head reveal">
     <h1>Sohei Yamada</h1>
-    <p class="hero-lede">I model how hot a street feels, and what cools it.</p>
-    <p class="hero-meta">PhD candidate in Urban Systems, New York University. Finishing August&nbsp;2027.</p>
-    <p class="hero-links"><a href="resume.pdf" target="_blank" rel="noopener">CV</a><a href="mailto:sy4232@nyu.edu">Email</a><a href="https://scholar.google.com/citations?user=qcDzwt0AAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a></p>
+    <p class="hero-lede">Urban heat at three scales: the city, the street and the person.</p>
+    <p class="hero-meta">PhD candidate in Urban Systems, New York University. Expected August&nbsp;2027.</p>
+    <p class="links"><a href="mailto:sy4232@nyu.edu">sy4232@nyu.edu</a><a href="resume.pdf" target="_blank" rel="noopener">CV</a><a href="https://scholar.google.com/citations?user=qcDzwt0AAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a></p>
   </div>
   <figure class="hero-media reveal">
     <video id="tour" src="video/poblenou_tour.mp4" poster="video/poblenou_poster.jpg" muted loop playsinline preload="metadata" aria-label="One-minute tour: feels-like temperature through a summer day in Barcelona, with and without street trees"></video>
-    <figcaption>Poblenou, Barcelona, through a summer day. <a href="https://sy4232.github.io/261011-poblenou-heat-walk/" target="_blank" rel="noopener">Walk the streets in 3D</a></figcaption>
+    <figcaption>Poblenou, Barcelona: CFD of a summer day, with and without street trees. With UPC and Hochschule Mainz, published 2026. <a href="https://sy4232.github.io/261011-poblenou-heat-walk/" target="_blank" rel="noopener">Explore in 3D</a></figcaption>
   </figure>
 </section>
 
-<section class="screen dark" id="barcelona">
-  <div class="stat reveal">
-    <p class="kicker">Avinguda Diagonal, 3:30&nbsp;p.m.</p>
-    <p class="big"><span>57&nbsp;&deg;C</span> without the trees.<br><span class="hl">44&nbsp;&deg;C</span> with them.</p>
-    <p class="fine">Feels-like temperature on 30 July 2026, from a CFD model of the Poblenou superblock checked against a field campaign. Built with UPC and Hochschule Mainz.</p>
+<section class="screen study dark" id="city">
+  <div class="study-text reveal">
+    <p class="kicker">City &middot; Satellite remote sensing</p>
+    <h2>Is ECOSTRESS as sharp as its 70&nbsp;m pixels?</h2>
+    <p class="answer">No. By day, ECOSTRESS blurs to about 155&nbsp;m and keeps about 30% of the contrast between city blocks. Scored against it, heat maps that add no detail rise from 8th&ndash;9th to 2nd&ndash;3rd of ten downscaling methods. Scored through its measured blur, agreement with airborne thermal imagery at 12 sites rises from 0.22&nbsp;to&nbsp;0.73.</p>
+    <p class="src">Yamada and Ghandehari, in preparation for <i>IEEE Transactions on Geoscience and Remote Sensing</i>.</p>
   </div>
-  <figure class="stat-fig reveal">
-    <img src="img/bcn.jpg" width="1600" height="1200" alt="Poblenou in 3D. The ground is colored by how much the street trees change the feels-like temperature; blue is cooler with the trees.">
-    <figcaption><span class="ramp"></span>Blue: cooler with the trees, down to &minus;15&nbsp;&deg;C. Red: warmer where crowns slow the breeze.</figcaption>
+  <figure class="study-fig reveal">
+    <img src="img/city_landsat.jpg" width="1032" height="505" alt="Landsat surface temperature over New York City: built-up land hot in yellow and orange, water and parks dark">
+    <figcaption>Landsat surface temperature, New York, 13 June 2020, 11:33.</figcaption>
   </figure>
 </section>
 
-<section class="screen light" id="findings">
-  <h2 class="reveal">What the work shows.</h2>
-  <div class="grid reveal">
-    <article>
-      <h3>Shade does most of the cooling.</h3>
-      <p>In Brooklyn and Barcelona, street trees cool pedestrians mainly by blocking sun, not by transpiring water.</p>
-      <p class="src">CFD and field campaigns. Barcelona published 2026; Brooklyn under review at <i>Urban Climate</i>.</p>
-    </article>
-    <article>
-      <h3>CFD answers, orders of magnitude faster.</h3>
-      <p>An AI surrogate reproduces the street-scale CFD chain, so a city can test many tree and pavement options.</p>
-      <p class="src">Published 2026.</p>
-    </article>
-    <article>
-      <h3>Daytime satellites can rank heat maps wrongly.</h3>
-      <p>Against airborne thermal imagery, scoring by ECOSTRESS rewards maps that smooth away hot spots.</p>
-      <p class="src">Manuscript, 2026.</p>
-    </article>
-    <article>
-      <h3>The walk to a cooling center costs heat.</h3>
-      <p>For older adults in a New York heat wave, the trip can cancel part of the relief the center gives.</p>
-      <p class="src">Manuscript, 2026.</p>
-    </article>
+<section class="screen study flip" id="street">
+  <div class="study-text reveal">
+    <p class="kicker">Street &middot; Multiphysics CFD</p>
+    <h2>How do trees cool a street?</h2>
+    <p class="answer">By shade, under the crown, by day. In the simulation, the feels-like temperature (PET) under the crown falls by up to 7.1&nbsp;&deg;C, while the air cools by 0.6&nbsp;&deg;C. Transpiration supplies half of the air cooling but changes PET by less than 0.1&nbsp;&deg;C.</p>
+    <p class="src">Yamada, Fitzky and Ghandehari, under review at <i>Urban Climate</i>.</p>
+  </div>
+  <figure class="study-fig reveal">
+    <img src="img/street_pet.jpg" width="1032" height="580" alt="Simulated feels-like temperature around a tree patch at MetroTech Commons, Brooklyn, at 13:30: hot red sunlit streets, cooler blue-green ground in the shade">
+    <figcaption>MetroTech Commons, Brooklyn, 7 September 2026, 13:30: simulated feels-like temperature. Red is sunlit and hot; blue-green is shaded.</figcaption>
+  </figure>
+</section>
+
+<section class="screen light solo" id="person">
+  <div class="solo-text reveal">
+    <p class="kicker">Individual &middot; Physiological model</p>
+    <h2>Does a trip to a cooling center cool the body?</h2>
+    <p class="answer">On a sunlit route, barely. Counting the walk there and back, a daily midday visit removes 4.9% of heat strain, and one resident in five ends up worse off. A visit pays off only in homes above 31&ndash;36&nbsp;&deg;C, depending on the sun along the route. Buses, evening hours and night cooling remove 3 to 11 times more strain. The core-temperature model is fitted to adults aged 66&ndash;78.</p>
+    <p class="src">Yamada and Ghandehari, in preparation for <i>International Journal of Biometeorology</i>.</p>
   </div>
 </section>
 
-<section class="screen" id="government">
-  <div class="gov reveal">
-    <h2>Ten years in government before the PhD.</h2>
-    <p class="body">At Japan&rsquo;s Ministry of the Environment and its Nuclear Regulation Authority, I worked with legislators on the 2017 amendment to the Nuclear Reactor Regulation Act and led a team that automated more than 40 administrative processes. I left as Deputy Director in 2024.</p>
-    <dl class="facts">
-      <div><dt>Now</dt><dd>NYU City Lab, advised by Masoud Ghandehari</dd></div>
-      <div><dt>Policy</dt><dd>Master of Public Policy, UC San Diego, 2023</dd></div>
-      <div><dt>Engineering</dt><dd>M.Eng. and B.Eng., Waseda University, thermal hydraulics</dd></div>
-    </dl>
-  </div>
-</section>
-
-<section class="screen dark contact" id="contact">
-  <div class="reveal">
-    <h2>Available from September&nbsp;2027.</h2>
-    <p class="body">Postdoctoral and research positions in urban climate and heat.</p>
-    <p class="cta"><a class="btn" href="mailto:sy4232@nyu.edu">sy4232@nyu.edu</a></p>
-    <p class="hero-links"><a href="resume.pdf" target="_blank" rel="noopener">CV</a><a href="https://scholar.google.com/citations?user=qcDzwt0AAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a><a href="https://www.linkedin.com/in/sohei-yamada/" target="_blank" rel="noopener">LinkedIn</a></p>
+<section class="screen dark" id="background">
+  <div class="bg reveal">
+    <h2>Background</h2>
+    <div class="cv">
+      <p><b>New York University</b>, since 2024. PhD in Urban Systems at the NYU City Lab with Masoud Ghandehari; course assistant in Fluid Mechanics, Monitoring Cities, and Climate Risk Analysis.</p>
+      <p><b>UC San Diego</b>, 2021&ndash;2023. Master of Public Policy, on a Japanese government fellowship.</p>
+      <p><b>Ministry of the Environment of Japan, Nuclear Regulation Authority</b>, 2015&ndash;2024. Section Chief to Deputy Director. Worked on the 2017 amendment to the Nuclear Reactor Regulation Act, which reformed plant inspection after an IAEA review; later led data and analytics.</p>
+      <p><b>Waseda University</b>, 2013 and 2015. B.Eng. in Applied Physics and M.Eng. in Nuclear Energy, on two-phase flow and boiling transition.</p>
+    </div>
+    <p class="links"><a href="mailto:sy4232@nyu.edu">sy4232@nyu.edu</a><a href="resume.pdf" target="_blank" rel="noopener">CV</a><a href="https://scholar.google.com/citations?user=qcDzwt0AAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a><a href="https://www.linkedin.com/in/sohei-yamada/" target="_blank" rel="noopener">LinkedIn</a></p>
   </div>
   <p class="copy">&copy; 2026 Sohei Yamada</p>
 </section>
 
-<script src="js/script.js"></script>
+<script src="js/script.js?v=8"></script>
 </body>
 </html>
