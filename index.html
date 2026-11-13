@@ -4,107 +4,97 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Sohei Yamada</title>
-<meta name="description" content="Sohei Yamada, PhD candidate in Urban Systems at New York University. Street-scale urban heat with CFD, field measurements, satellites and AI surrogates.">
+<meta name="description" content="Sohei Yamada, PhD candidate in Urban Systems at New York University (degree expected August 2027). Street-scale urban heat with CFD, field measurements, satellites and AI surrogates.">
 <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
-<div class="page">
-  <header class="top">
-    <div>
-      <h1>Sohei Yamada</h1>
-      <p class="sub">PhD candidate in Urban Systems, New York University (degree expected August&nbsp;2027)</p>
-    </div>
-    <nav class="links" aria-label="Links">
+<nav class="dots" aria-label="Sections">
+  <a href="#top" data-for="top"><span>Sohei Yamada</span></a>
+  <a href="#findings" data-for="findings"><span>Findings</span></a>
+  <a href="#background" data-for="background"><span>Background</span></a>
+</nav>
+
+<!-- 1. Who I am, what I do, and the 3D heat walk -->
+<section class="screen hero" id="top">
+  <div class="hero-text reveal">
+    <p class="eyebrow">PhD candidate in Urban Systems, New York University</p>
+    <h1>Sohei Yamada</h1>
+    <p class="statement">I study extreme heat at the scale of a street: which cooling measures reach pedestrians, where, and when.</p>
+    <p class="facts">CFD, field measurements, satellite data and AI surrogates. Ten years in Japan&rsquo;s environmental and nuclear regulation before the PhD.</p>
+    <p class="facts strong">Degree expected August&nbsp;2027. Open to postdoctoral and research positions from September&nbsp;2027.</p>
+    <div class="links">
       <a class="btn primary" href="resume.pdf" target="_blank" rel="noopener">CV (PDF)</a>
       <a class="btn" href="https://scholar.google.com/citations?user=qcDzwt0AAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a>
       <a class="btn" href="https://www.linkedin.com/in/sohei-yamada/" target="_blank" rel="noopener">LinkedIn</a>
       <a class="btn" href="mailto:sy4232@nyu.edu">Email</a>
-    </nav>
-  </header>
-
-  <div class="tabs" role="tablist">
-    <button role="tab" id="t-walks" aria-controls="walks" aria-selected="true">3D heat walks</button>
-    <button role="tab" id="t-research" aria-controls="research" aria-selected="false">Research</button>
-    <button role="tab" id="t-background" aria-controls="background" aria-selected="false">Background</button>
+    </div>
   </div>
+  <figure class="hero-media reveal">
+    <video id="tour" src="video/poblenou_tour.mp4" poster="video/poblenou_poster.jpg" muted loop playsinline preload="metadata" aria-label="One-minute tour of the Poblenou Heat Walk: feels-like temperature on a summer day in Barcelona, with and without street trees"></video>
+    <figcaption>
+      <span><b>Poblenou Heat Walk, Barcelona:</b> CFD of a summer day, with and without street trees.</span>
+      <a href="https://sy4232.github.io/261011-poblenou-heat-walk/" target="_blank" rel="noopener">Open the interactive 3D view &#8599;</a>
+    </figcaption>
+  </figure>
+  <a class="next" href="#findings" aria-label="Next: findings">&#8964;</a>
+</section>
 
-  <main>
-    <section class="panel walks" id="walks" role="tabpanel" aria-labelledby="t-walks">
-      <figure class="walk">
-        <a href="https://sy4232.github.io/261011-poblenou-heat-walk/" target="_blank" rel="noopener" aria-label="Open the Barcelona 3D view">
-          <img src="img/bcn.jpg" width="1600" height="1200" alt="3D view of the Poblenou superblock in Barcelona with street trees; the ground is colored by how much the trees change the feels-like temperature">
-        </a>
-        <div class="legend">
-          <div class="bar" style="background:linear-gradient(90deg,#2166ac 0%,#92c5de 52.5%,#f4f4f4 75%,#f4a582 82.5%,#b2182b 100%)"></div>
-          <div class="ticks"><span>&minus;15</span><span>&minus;10</span><span>&minus;5</span><span>0</span><span>+5</span></div>
-          <p>Feels-like temperature (PET), with trees minus without (&deg;C). Blue: cooler with the trees. 3:47&nbsp;p.m.</p>
-        </div>
-        <div class="tile">
-          <p><b>Barcelona, Poblenou:</b> street trees cut the feels-like temperature on the Diagonal from 57 to 44&nbsp;&deg;C.</p>
-          <a href="https://sy4232.github.io/261011-poblenou-heat-walk/" target="_blank" rel="noopener">Open the 3D view &#8599;</a>
-        </div>
-      </figure>
-
-      <figure class="walk">
-        <a href="https://sy4232.github.io/261108-metrotech-heat-walk/" target="_blank" rel="noopener" aria-label="Open the Brooklyn 3D view">
-          <img src="img/bk.jpg" width="1600" height="1200" alt="3D view of Downtown Brooklyn with a tree patch among towers; the ground is colored by the feels-like temperature">
-        </a>
-        <div class="legend">
-          <div class="bar" style="background:linear-gradient(90deg,#3b6fb6 0%,#7fc6a4 18%,#f6e27a 38%,#f39c45 60%,#d7301f 82%,#8f0a0a 100%)"></div>
-          <div class="ticks"><span>18</span><span>26</span><span>34</span><span>42</span><span>50</span></div>
-          <p>Feels-like temperature (PET) at 1.1&nbsp;m above the street (&deg;C). 3:00&nbsp;p.m.</p>
-        </div>
-        <div class="tile">
-          <p><b>New York, Downtown Brooklyn:</b> a tree patch cools pedestrians mostly by shade, not transpiration.</p>
-          <a href="https://sy4232.github.io/261108-metrotech-heat-walk/" target="_blank" rel="noopener">Open the 3D view &#8599;</a>
-        </div>
-      </figure>
-    </section>
-
-    <section class="panel research" id="research" role="tabpanel" aria-labelledby="t-research" hidden>
-      <p class="lead">I study extreme heat at the scale of a street: which cooling measures reach pedestrians, where, and when.</p>
-      <div class="grid4">
-        <div class="tile"><h2>Shade</h2><p>Urban trees cool pedestrians mainly by shade, not transpiration (CFD and field campaigns).</p></div>
-        <div class="tile"><h2>Speed</h2><p>An AI surrogate reproduces the street-scale CFD chain orders of magnitude faster.</p></div>
-        <div class="tile"><h2>Satellites</h2><p>Scoring heat maps against daytime ECOSTRESS can rank competing methods wrongly.</p></div>
-        <div class="tile"><h2>Cooling centers</h2><p>The walk to a center adds heat, so its net benefit depends on the hour.</p></div>
+<!-- 2. What I found -->
+<section class="screen findings" id="findings">
+  <h2 class="title reveal">What I found</h2>
+  <div class="find-row reveal">
+    <figure class="find-fig">
+      <img src="img/bcn.jpg" width="1600" height="1200" alt="Poblenou, Barcelona, in 3D: the ground is colored by how much the street trees change the feels-like temperature; blue is cooler with the trees">
+      <div class="legend">
+        <div class="bar"></div>
+        <div class="ticks"><span>&minus;15</span><span>&minus;10</span><span>&minus;5</span><span>0</span><span>+5</span></div>
+        <p>Feels-like temperature (PET), with trees minus without (&deg;C), 3:47&nbsp;p.m.</p>
       </div>
-      <div class="box methods">
-        <p><b>Methods:</b> CFD (Ansys Fluent, OpenFOAM), street-level field campaigns, ECOSTRESS and Landsat, machine learning.</p>
-        <p><b>Papers and talks:</b> see the <a href="resume.pdf" target="_blank" rel="noopener">CV</a> and <a href="https://scholar.google.com/citations?user=qcDzwt0AAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a>.</p>
-      </div>
-    </section>
+    </figure>
+    <div class="find-tiles">
+      <div class="tile"><p><b>Shade:</b> urban trees cool pedestrians mainly by shade, not transpiration.</p></div>
+      <div class="tile"><p><b>Speed:</b> an AI surrogate reproduces the street-scale CFD orders of magnitude faster.</p></div>
+      <div class="tile"><p><b>Satellites:</b> scoring heat maps against daytime ECOSTRESS can rank methods wrongly.</p></div>
+      <div class="tile"><p><b>Cooling centers:</b> the walk to a center adds heat that can cancel part of its benefit.</p></div>
+    </div>
+  </div>
+  <p class="note reveal">Methods: CFD (Ansys Fluent, OpenFOAM), street-level field campaigns, ECOSTRESS and Landsat, machine learning. Papers and talks are in the <a href="resume.pdf" target="_blank" rel="noopener">CV</a> and on <a href="https://scholar.google.com/citations?user=qcDzwt0AAAAJ&amp;hl=en" target="_blank" rel="noopener">Google&nbsp;Scholar</a>.</p>
+</section>
 
-    <section class="panel background" id="background" role="tabpanel" aria-labelledby="t-background" hidden>
-      <div class="two">
-        <div class="box">
-          <h2 class="gray">Before NYU</h2>
-          <ul>
-            <li>Japan&rsquo;s Ministry of the Environment, Nuclear Regulation Authority, 2015&ndash;2024; Deputy Director.</li>
-            <li>Worked on the 2017 reform of nuclear plant inspection after an IAEA peer review.</li>
-            <li>Master of Public Policy, UC San Diego, 2023.</li>
-            <li>M.Eng. and B.Eng., Waseda University: two-phase flow and heat transfer.</li>
-          </ul>
-        </div>
-        <div class="tile">
-          <h2>At NYU</h2>
-          <ul>
-            <li>PhD in Urban Systems, NYU City Lab, advisor Masoud Ghandehari.</li>
-            <li>Barcelona digital twin with UPC and Hochschule Mainz.</li>
-            <li>Teaching: Fluid Mechanics, Monitoring Cities, Climate Risk Analysis.</li>
-            <li>President, ASPRS NYU Chapter, 2026&ndash;27.</li>
-          </ul>
-        </div>
-      </div>
-      <p class="take">Open to postdoctoral and research positions starting September&nbsp;2027.</p>
-    </section>
-  </main>
+<!-- 3. Background and contact -->
+<section class="screen background" id="background">
+  <h2 class="title reveal">Background</h2>
+  <div class="two reveal">
+    <div class="box">
+      <h3 class="gray">Before NYU</h3>
+      <ul>
+        <li>Japan&rsquo;s Ministry of the Environment, Nuclear Regulation Authority, 2015&ndash;2024; Deputy Director.</li>
+        <li>Worked on the 2017 reform of nuclear plant inspection after an IAEA peer review.</li>
+        <li>Master of Public Policy, UC San Diego, 2023.</li>
+        <li>M.Eng. and B.Eng., Waseda University: two-phase flow and heat transfer.</li>
+      </ul>
+    </div>
+    <div class="tile">
+      <h3>At NYU</h3>
+      <ul>
+        <li>PhD in Urban Systems, NYU City Lab; advisor Masoud Ghandehari.</li>
+        <li>Barcelona digital twin with UPC and Hochschule Mainz.</li>
+        <li>Teaching: Fluid Mechanics, Monitoring Cities, Climate Risk Analysis.</li>
+        <li>President, ASPRS NYU Chapter, 2026&ndash;27.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="contact reveal">
+    <p class="take">Open to postdoctoral and research positions from September&nbsp;2027.</p>
+    <div class="links">
+      <a class="btn primary" href="mailto:sy4232@nyu.edu">sy4232@nyu.edu</a>
+      <a class="btn" href="resume.pdf" target="_blank" rel="noopener">CV (PDF)</a>
+      <a class="btn" href="https://www.linkedin.com/in/sohei-yamada/" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </div>
+  <footer class="foot">&copy; 2026 Sohei Yamada &middot; 3D heat walk: CFD by the author with UPC and Hochschule Mainz.</footer>
+</section>
 
-  <footer class="foot">
-    <span>&copy; 2026 Sohei Yamada &middot; <a href="mailto:sy4232@nyu.edu">sy4232@nyu.edu</a></span>
-    <span>3D views: CFD by the author; Barcelona with UPC and Hochschule Mainz.</span>
-  </footer>
-</div>
 <script src="js/script.js"></script>
 </body>
 </html>
